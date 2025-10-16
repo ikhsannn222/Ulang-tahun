@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", cursive;
+      background: linear-gradient(180deg, #ffe0f7, #ffeffc, #fff);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #333;
+    }
+
+    /* ===== Boneka Lucu ===== */
+    .teddy {
+      position: absolute;
+      width: 90px;
+      animation: float 6s ease-in-out infinite alternate;
+      z-index: 1 !important;
+      opacity: 0.9;
+    }
+    .teddy:nth-child(1) { top: 5%; left: 5%; }
+    .teddy:nth-child(2) { top: 10%; right: 10%; }
+    .teddy:nth-child(3) { bottom: 8%; left: 10%; }
+    .teddy:nth-child(4) { bottom: 5%; right: 5%; }
+    .teddy:nth-child(5) { top: 50%; left: 3%; }
+    .teddy:nth-child(6) { top: 55%; right: 8%; }
+    .teddy:nth-child(7) { top: 25%; left: 30%; width: 70px; }
+    .teddy:nth-child(8) { top: 28%; left: 70%; width: 75px; }
+    .teddy:nth-child(9) { top: 28%; right: 75%; width: 85px; }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-15px); }
+    }
+
+    /* ===== Card Biodata ===== */
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 360px;
+      background: white;
+      margin: 120px auto;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    h2 {
+      color: #ff5faf;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 85%;
+      margin: 6px 0;
+      padding: 10px;
+      border: 2px solid #ffb6d9;
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 15px;
+      background: #ff66b2;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ff3f9a;
+    }
+
+    /* ===== Tampilan Ucapan ===== */
+    .celebration {
+      display: none;
+      position: relative;
+      background: linear-gradient(180deg, #ffcbf2, #ffe6f7, #ffffff);
+      text-align: center;
+      overflow: hidden;
+      min-height: 100vh;
+      padding: 40px 10px 100px;
+    }
+
+    .message {
+      color: #ff3f9a;
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .cake {
+      margin: 50px auto 20px;
+      position: relative;
+      width: 160px;
+      height: 130px;
+    }
+
+    .cake-base {
+      width: 100%;
+      height: 60px;
+      background: #ff9ecb;
+      border-radius: 0 0 20px 20px;
+      position: absolute;
+      bottom: 0;
+    }
+
+    .cake-top {
+      width: 90%;
+      height: 40px;
+      background: #ffb6d9;
+      border-radius: 20px 20px 0 0;
+      position: absolute;
+      left: 5%;
+      top: 10px;
+    }
+
+    .candle-group {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+    .candle {
+      width: 16px;
+      height: 45px;
+      background: linear-gradient(#ff66b2, #ff99cc);
+      border-radius: 5px;
+      position: relative;
+    }
+
+    .flame {
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(ellipse at center, yellow 60%, orange 80%);
+      border-radius: 50%;
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.25s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); opacity: 1; }
+      to { transform: translateX(-50%) scale(1.3); opacity: 0.8; }
+    }
+
+    .candle::after {
+      content: attr(data-num);
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      text-shadow: 1px 1px 3px #ff3f9a;
+    }
+
+    /* ===== Balon ===== */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 55px;
+      height: 70px;
+      border-radius: 50% 50% 45% 55%;
+      background: pink;
+      animation: rise 8s ease-in infinite;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      width: 2px;
+      height: 30px;
+      background: #888;
+      transform: translateX(-50%);
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-60vh) scale(1.05); }
+      100% { transform: translateY(-120vh) scale(0.95); opacity: 0; }
+    }
+
+    .prayer {
+      max-width: 750px;
+      margin: 0 auto;
+      color: #333;
+      font-size: 17px;
+      line-height: 1.7;
+      text-align: justify;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(255, 153, 204, 0.25);
+    }
+
+    .back-btn {
+      background: #ff66b2;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .message { font-size: 22px; }
+      .prayer { font-size: 15px; padding: 20px; }
+      .cake { transform: scale(0.9); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Boneka -->
+  <img src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG31.png" class="teddy" />
+  <img src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG42.png" class="teddy" />
+  <img src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG36.png" class="teddy" />
+  <img src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG25.png" class="teddy" />
+  <img src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG48.png" class="teddy" />
+  <img src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG24.png" class="teddy" />
+  <img src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG23.png" class="teddy" />
+  <img src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG26.png" class="teddy" />
+  <img src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG45.png" class="teddy" />
+
+  <!-- Form -->
+  <div class="card" id="biodata">
+    <h2>Isi Biodata Dulu Yuk 🎀</h2>
+    <input type="text" id="nama" placeholder="Nama Kamu" />
+    <input type="text" id="hobi" placeholder="Hobi Kamu" />
+    <input type="text" id="makanan" placeholder="Makanan Favorit" />
+    <input type="text" id="minuman" placeholder="Minuman Favorit" />
+    <button onclick="lanjut()">Lanjut 🎈</button>
+  </div>
+
+  <!-- Ucapan -->
+  <div class="celebration" id="ucapan">
+    <h2 class="message">🎉 Selamat Ulang Tahun Ke-19 🎉</h2>
+    <br>
+    <div class="cake">
+      <div class="cake-base"></div>
+      <div class="cake-top"></div>
+      <div class="candle-group">
+        <div class="candle" data-num="1"><div class="flame"></div></div>
+        <div class="candle" data-num="9"><div class="flame"></div></div>
+      </div>
+    </div>
+    <div class="prayer">
+      Hari ini adalah hari spesial — hari di mana kamu dilahirkan ke dunia dengan segala cahaya dan senyum yang kamu bawa sampai sekarang. Aku berharap kamu tahu, betapa berharganya dirimu bagi banyak orang di sekitarmu. Kamu adalah seseorang yang luar biasa; kuat di saat sulit, sabar di saat lelah, dan tetap hangat meski dunia terkadang dingin.  
+      Semoga di usia yang baru ini, semua langkahmu selalu dimudahkan oleh Tuhan. Semoga apa pun yang kamu perjuangkan perlahan mendekat padamu, satu per satu menjadi nyata tanpa terasa. Jangan lupa, bahwa setiap hari yang kamu jalani adalah kesempatan baru untuk tumbuh, belajar, dan bahagia dengan cara kamu sendiri.  
+      Semoga senyum kamu selalu tulus, hatimu selalu tenang, dan hidupmu dipenuhi cinta yang tulus — dari keluarga, teman, dan orang-orang yang benar-benar peduli. Jadilah versi terbaik dari dirimu, bukan karena dunia memintanya, tapi karena kamu pantas untuk bahagia.  
+      Selamat ulang tahun ya 🩷 Tiup lilinmu dengan harapan yang paling tulus, karena siapa tahu... doa yang kamu bisikkan hari ini adalah kenyataanmu esok hari.  
+      🎂💖🌷 Semoga semua yang indah bersemayam di hatimu hari ini dan selamanya. 🌷💖🎂
+    </div>
+    <button class="back-btn" onclick="kembali()">Kembali</button>
+  </div>
+
+  <audio id="popSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+  <script>
+    function lanjut() {
+      document.getElementById("biodata").style.display = "none";
+      document.getElementById("ucapan").style.display = "block";
+      spawnBalloonsContinuously();
+    }
+    function kembali() {
+      document.getElementById("ucapan").style.display = "none";
+      document.getElementById("biodata").style.display = "block";
+    }
+    function spawnBalloonsContinuously() {
+      setInterval(() => createBalloon(), 600);
+    }
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = randomColor();
+      balloon.style.animationDuration = 7 + Math.random() * 3 + "s";
+      document.getElementById("ucapan").appendChild(balloon);
+      balloon.addEventListener("mousedown", popBalloon);
+      balloon.addEventListener("touchstart", popBalloon);
+      setTimeout(() => balloon.remove(), 10000);
+    }
+    function popBalloon(e) {
+      const sound = document.getElementById("popSound");
+      sound.currentTime = 0;
+      sound.play();
+      const balloon = e.currentTarget;
+      balloon.style.transition = "all 0.15s ease";
+      balloon.style.transform = "scale(1.5)";
+      balloon.style.opacity = "0";
+      setTimeout(() => balloon.remove(), 150);
+    }
+    function randomColor() {
+      const colors = ["#ff99c8","#ffc2e2","#ffb6d9","#ff66b2","#ffa3cf","#ffd1e8","#ff80bf"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
